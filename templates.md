@@ -12,10 +12,7 @@ accounts | PATCH | /accounts/mypage/info/<int:user_id> | 회원정보 수정 | {
     - 페이지 상세 설명 1
         - 페이지 상세 설명 1-1
     - 입력받는 값은 id, password입니다.
-
 ---
-
-### 예시
 
 1. **회원가입 기능 구현**
     
