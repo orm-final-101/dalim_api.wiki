@@ -1,0 +1,13 @@
+
+App | Method | URL | Description | Request | Response | 상태 | 권한
+-- | -- | -- | -- | -- | -- | -- | --
+races | GET | /races/ | 대회 목록 조회: race_status 와 해당 키워드가 포함된 title, description이 있는 목록 표시 | /races/?race_status=0&search=”keyword“   (race_status & search로 필터링) | [{"id": 1,"title": "양천구마라톤","reg_status": "접수중","d_day":12,"location": "서울 양천운동장","start_date": “2024/05/30”,"end_date": “2024/05/31”,"reg_start_date": “2024/04/15”,"reg_end_date": “2024/05/27”,”courses”: ["full", "half", "5km", "3km"],"thumbnail_image": "이미지 path","is_favorite": false,}] | 완료 | ALL
+  | GET | /races/<int:race_id>/ | 대회 상세 |   | {"id": 1,"title": "양천구마라톤","organizer":"양천구청","reg_status": "접수중","d_day":12,"location": "서울 양천운동장","fees":10000,"start_date": “2024/05/30”,"end_date": “2024/05/31”,"reg_start_date": “2024/04/15”,"reg_end_date": “2024/05/27”,"courses": ["Full", "Half", "10km"],"description": "양천구청 주관 하프 마라톤 대회","thumbnail_image": "이미지 path","register_url": "대회 홈페이지 등록 링크","is_favorite": false,} | 완료 | ALL, Review는 로그인 사용자
+  | GET | /races/<int:race_id>/reviews/ | 대회 리뷰 전체목록 | [{"id": 1,”author_id”: 1,"author_nickname": "john_doe","contents": "달려라 달려","created_at": "2024-01-01T10:00:00Z","updated_at": "2024-01-02T10:00:00Z"},{"id": 2,”author_id”: 1,"author_nickname": "john_doe","contents": "내년엔 기필코 준우승","created_at": "2024-01-03T11:00:00Z","updated_at": "2024-01-04T11:30:00Z"}] | 완료 | ALL
+  | PATCH | /races/<int:race_id>/reviews/<int:review_id>/ | 대회 리뷰 수정 (작성자 본인만) | {"contents": "신발 때문이야"} | {"id": 3,"author_id": 3,"contents": "신발 때문이야","created_at": "2024-02-01T12:00:00Z","updated_at": "2024-02-01T12:00:00Z"} | 완료 | 로그인사용자 & 본인 작성
+  | DELETE | /races/<int:race_id>/reviews/<int:review_id>/ | 대회 리뷰 삭제 (작성자 본인만) |   | status:204 반환 | 완료 | 로그인사용자 & 본인 작성
+  | POST | /races/<int:race_id>/reviews/ | 대회 리뷰 신규작성 | {"contents": "나도 한다 마라톤"} | {"id": 3,"author_id": 3,"contents": "나도 한다 마라톤","created_at": "2024-02-01T12:00:00Z","updated_at": "2024-02-01T12:00:00Z"} | 완료 | 로그인 사용자
+  | GET | /races/open/top6/      /races/top6/ | 메인페이지 top6 신청중 대회 보여주기 | [{"id": 1,"title": "양천구마라톤","reg_status": "접수중","d_day":12,"location": "서울 양천운동장","start_date": “2024/05/30”,"end_date": “2024/05/31”,"reg_start_date": “2024/04/15”,"reg_end_date": “2024/05/27”,”courses”: ["full", "half", "5km", "3km"],"thumbnail_image": "이미지 path","is_favorite": false,},…6개 (대회 목록 조회와 같음)] | 완료 | ALL
+  | POST | /races/<int:race_id>/favorite/ | request.user의 favorites에 해당 race가 있는 경우 favorites 삭제 / 없는 경우엔 favorites 생성 | (이미 좋아요가 있어서)삭제에 성공한 경우 : 204(가진 좋아요가 없어서)생성에 성공한 경우 : 201 | 완료 | 로그인사용자 & 본인 작성
+
+<!--EndFragment--></body></html>
