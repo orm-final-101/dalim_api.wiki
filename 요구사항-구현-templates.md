@@ -1,6 +1,11 @@
-# 템플릿
+## URL TEMPLATE
 
-## 템플릿
+App | Method | URL | Description | Request | Response | 상태 | 권한
+-- | -- | -- | -- | -- | -- | -- | --
+accounts, boards, crews, promotions, races | GET, POST, PUT, PATCH, DELETE| /app/url | 설명 | JSON Request  | JSON Response | 시작 전, 진행중, 완료 | 전체, 로그인, 작성자 
+accounts | PATCH | /accounts/mypage/info/<int:user_id> | 회원정보 수정 | {profile_image: (binary),nickname: "수정 닉네임",phone_number: "010-1234-1234"} | {"id": 1,"username": "string","nickname": "수정 닉네임","phone_number": "010-1234-1234","location_city": "gyeonggi","location_district": "수정 테스트","distance": 2302,"level": {    "title": "초보",    "number": 1,    "next_distance": 500  },"profile_image": "/media/accounts/profile/2024/04/15/unnamed.jpg"}code:200 | 완료 | 로그인
+
+## 요구사항 템플릿
 
 1. 페이지 간략 설명
     - url : `/register`
@@ -10,7 +15,7 @@
 
 ---
 
-## 예시
+### 예시
 
 1. **회원가입 기능 구현**
     
