@@ -173,6 +173,10 @@ systemctl status nginx # nginx 상태 확인
 ```
 
 ## 1-8. 배포 성공 확인 후
+![lightsail네트워크탭](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FRpUEv%2FbtsGY2ptxvX%2FHDxMmVRL47JxUSSVICiKE1%2Fimg.png)
+https적용했을 경우 lightsail의 네트워크 탭에서 443 포트 열어줄 것
+
+
 ```bash
 python3 manage.py collectstatic # 정적파일 collect
 
